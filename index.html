@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platform — Tradelab | OMS, Trading Platform, KYC, Exchange & More</title>
+<meta name="description" content="Tradelab platform pages — OMS, Trading Platform, KYC, Exchange, HFT, Algo, Pulse AI, and Blitz™ Crypto Exchange Infrastructure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════════════
+   ALL-PLATFORM BASE CSS (mirrors existing site)
+   ══════════════════════════════════════════════ */
+*,::before,::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",sans-serif;color:#111;background:#fff;line-height:1.6;overflow-x:hidden}
+:root{
+  --red:#C91C1C;--red2:#A01515;--redbg:#FDF2F2;--redborder:rgba(201,28,28,.15);
+  --green:#20A030;--greenbg:rgba(32,160,48,.09);--greenborder:rgba(32,160,48,.28);
+  --blue:#3B5BDB;--bluebg:#EEF2FF;--purple:#6741D9;
+  --ink:#111;--g50:#F7F6F5;--g100:#EDEBE9;--g200:#D5D2CE;--g300:#B5B1AC;
+  --g400:#8E8A84;--g500:#6B6763;--g700:#3D3A36;
+  --r:8px;--rl:14px;--rx:20px;--max:1180px;--pad:48px
+}
+/* NAV */
+.nav{position:sticky;top:0;z-index:500;height:64px;display:flex;align-items:center;gap:28px;padding:0 var(--pad);background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--g100)}
+.logo{font-family:Inter,sans-serif;font-size:20px;font-weight:800;color:var(--ink);cursor:pointer;letter-spacing:-.03em}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.na{padding:6px 12px;border-radius:6px;font-size:13.5px;font-weight:500;color:var(--g500);cursor:pointer;transition:all .15s}
+.na:hover{color:var(--ink);background:var(--g50)}
+.na.act{color:var(--ink);background:var(--g100)}
+.nav-r{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-g{padding:7px 14px;border:1.5px solid var(--g200);border-radius:6px;background:#fff;color:var(--g700);font-size:13px;font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif;transition:all .15s}
+.btn-g:hover{border-color:var(--g400);color:var(--ink)}
+.btn-r{padding:7px 14px;border:none;border-radius:6px;background:var(--red);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif;transition:opacity .15s}
+.btn-r:hover{opacity:.88}
+/* SUBNAV */
+.subnav{position:sticky;top:64px;z-index:400;background:#fff;border-bottom:2px solid var(--g100)}
+.subnav-wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad);display:flex;overflow-x:auto;scrollbar-width:none}
+.subnav-wrap::-webkit-scrollbar{display:none}
+.snav{display:flex;align-items:center;gap:7px;padding:13px 16px;font-size:12.5px;font-weight:600;color:var(--g400);border-bottom:2.5px solid transparent;margin-bottom:-2px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.snav:hover{color:var(--ink)}
+.snav.act{color:var(--red);border-bottom-color:var(--red)}
+/* PLATFORM PAGES */
+.pp{display:none}
+.pp.act{display:block}
+/* HERO */
+.hero{background:var(--g50);padding:72px var(--pad) 0;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--g100)}
+.hero-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:flex-end}
+.hero-in h1{font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-bottom:12px}
+.hero-in h1 em{font-style:normal;color:var(--red)}
+.hero-in p{color:var(--g500);font-size:15px;line-height:1.65;margin-bottom:20px;max-width:460px}
+.h-panel{background:#fff;border-radius:var(--rx) var(--rx) 0 0}
+/* ENT */
+.ent{padding:72px var(--pad);background:#fff}
+.ent-in{max-width:var(--max);margin:0 auto}
+.ent-hdr{text-align:center;margin-bottom:36px}
+.ent-hdr h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.ent-hdr p{color:var(--g500);font-size:15px;max-width:520px;margin:0 auto}
+.eyebrow{font-size:11px;font-weight:700;color:var(--red);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.feat-grid{display:grid;gap:16px}
+.fg3{grid-template-columns:repeat(3,1fr)}
+.feat-card{border:1px solid var(--g100);border-radius:var(--r);padding:24px;transition:all .2s;background:#fff}
+.feat-card:hover{border-color:var(--g200);box-shadow:0 4px 16px rgba(0,0,0,.06);transform:translateY(-2px)}
+.fc-ic{font-size:24px;margin-bottom:10px}
+.fc-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.35}
+.fc-desc{font-size:13px;color:var(--g500);line-height:1.6;margin-bottom:12px}
+.fc-chips{display:flex;flex-wrap:wrap;gap:5px}
+/* CHIPS */
+.chip{font-size:10px;font-weight:600;background:var(--redbg);color:var(--red);border:1px solid var(--redborder);padding:2px 7px;border-radius:4px}
+.chip-g{background:var(--greenbg);color:var(--green);border-color:var(--greenborder)}
+.chip-b{background:var(--bluebg);color:var(--blue);border-color:rgba(59,91,219,.2)}
+.chip-r{background:var(--redbg);color:var(--red);border-color:var(--redborder)}
+/* OUTCOMES */
+.outcomes{display:flex;flex-direction:column;gap:12px}
+.outcome{display:flex;align-items:flex-start;gap:10px}
+.oico{flex-shrink:0;margin-top:1px}
+.otxt{font-size:13.5px;color:var(--g700);line-height:1.6}
+/* SECURITY */
+.security{padding:56px var(--pad);background:var(--g50);border-top:1px solid var(--g100)}
+.sec-in{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:start}
+.sec-text h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+.sec-text p{font-size:14px;color:var(--g500);line-height:1.65}
+.sbadges{display:flex;flex-wrap:wrap;gap:12px}
+.sbadge{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border:1px solid var(--g100);border-radius:var(--r);cursor:default;transition:all .2s;min-width:180px}
+.sbadge:hover{border-color:var(--g200);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.sbadge-ico{font-size:20px;flex-shrink:0}
+.sbadge-n{font-size:13px;font-weight:700;color:var(--ink)}
+.sbadge-d{font-size:11px;color:var(--g400)}
+/* CTA BAN */
+.cta-ban{padding:72px var(--pad);background:var(--ink);position:relative;overflow:hidden}
+.cta-ban::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 30% 50%, rgba(201,28,28,.15) 0%, transparent 70%)}
+.cta-ban-in{max-width:var(--max);margin:0 auto;text-align:center}
+.cta-ban h2{font-size:36px;font-weight:800;color:#fff;letter-spacing:-.03em;margin-bottom:12px}
+.cta-ban h2 em{font-style:italic;color:var(--red)}
+.cta-ban p{color:rgba(255,255,255,.6);font-size:15px;margin-bottom:28px}
+.cta-btns{display:flex;justify-content:center;gap:10px;margin-bottom:24px}
+.btn-lt{padding:11px 24px;border:1.5px solid rgba(255,255,255,.2);border-radius:6px;background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:"DM Sans",sans-serif;transition:all .15s}
+.btn-lt:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.cta-trust{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.cti{font-size:12px;color:rgba(255,255,255,.4)}
+/* FOOTER */
+footer{padding:56px var(--pad) 32px;background:var(--ink);border-top:1px solid rgba(255,255,255,.06)}
+.ft-in{max-width:var(--max);margin:0 auto}
+.ft-top{display:grid;grid-template-columns:240px 1fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.ft-brand-n{font-family:Inter,sans-serif;font-size:20px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.03em}
+.ft-brand p{font-size:13px;color:rgba(255,255,255,.4);line-height:1.6}
+.ft-col h5{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:12px;font-weight:600}
+.ft-col ul{list-style:none}
+.ft-col li a{display:block;padding:4px 0;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .15s}
+.ft-col li a:hover{color:#fff}
+.ft-bot{border-top:1px solid rgba(255,255,255,.06);padding-top:24px;display:flex;justify-content:space-between;align-items:center}
+.ft-bot p{font-size:12px;color:rgba(255,255,255,.3)}
+.ft-certs{display:flex;gap:10px}
+.fc{padding:4px 10px;border:1px solid rgba(255,255,255,.1);border-radius:4px;font-size:10px;font-weight:600;color:rgba(255,255,255,.35);letter-spacing:.04em}
+/* CAPS (base override for crypto) */
+.caps{background:#fff;padding:0}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="logo" onclick="SP('oms',null)">tradelab</span>
+  <div class="nav-links">
+    <span class="na act">Platform</span>
+    <span class="na">Solutions</span>
+    <span class="na">Clients</span>
+    <span class="na">Company</span>
+    <span class="na">Resources</span>
+  </div>
+  <div class="nav-r">
+    <button class="btn-g">Talk to Sales</button>
+    <button class="btn-r" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Get a Demo →</button>
+  </div>
+</nav>
+
+<!-- SUBNAV — product tabs -->
+<div class="subnav">
+  <div class="subnav-wrap">
+    <span class="snav" onclick="SP('oms',this)">OMS &amp; Risk Management</span>
+    <span class="snav" onclick="SP('trading',this)">Trading Platform — PI</span>
+    <span class="snav" onclick="SP('kyc',this)">KYC &amp; Onboarding</span>
+    <span class="snav" onclick="SP('exchange',this)">Exchange — OPTRE™</span>
+    <span class="snav" onclick="SP('broadcast',this)">Broadcast &amp; Feed</span>
+    <span class="snav" onclick="SP('middleware',this)">Core Middleware</span>
+    <span class="snav" onclick="SP('hft',this)">HFT Infrastructure</span>
+    <span class="snav" onclick="SP('vector',this)">Vector™ Algo</span>
+    <span class="snav" onclick="SP('signal',this)">Signal-Based Algo</span>
+    <span class="snav" onclick="SP('pulse',this)">Pulse AI</span>
+    <span class="snav act" onclick="SP('crypto',this)">Blitz™ Crypto Exchange</span>
+  </div>
+</div>
+
+<!-- OTHER PLATFORM PAGES (stub — hidden by default) -->
+<div class="pp" id="pp-oms"><section class="hero"><div class="hero-in"><div><h1>PRIMUS™ <em>OMS &amp; Risk</em></h1><p>Click "Blitz™ Crypto Exchange" in the subnav to see the new page.</p></div></div></section></div>
+<div class="pp" id="pp-trading"></div>
+<div class="pp" id="pp-kyc"></div>
+<div class="pp" id="pp-exchange"></div>
+<div class="pp" id="pp-broadcast"></div>
+<div class="pp" id="pp-middleware"></div>
+<div class="pp" id="pp-hft"></div>
+<div class="pp" id="pp-vector"></div>
+<div class="pp" id="pp-signal"></div>
+<div class="pp" id="pp-pulse"></div>
+
+<!-- ============================================================ -->
+<!-- BLITZ™ CRYPTO EXCHANGE — Platform page for All-Platform site -->
+<!-- Drop this .pp div into the existing All-Platform HTML        -->
+<!-- Add SP('crypto',this) nav entry in .subnav + footer snav    -->
+<!-- ============================================================ -->
+
+<!-- ╔══════════════════════════════════════════╗ -->
+<!-- ║  SUBNAV ENTRY — add after "Pulse AI"    ║ -->
+<!-- ╚══════════════════════════════════════════╝ -->
+<!--
+<span class="snav" onclick="SP('crypto',this)">Blitz™ Crypto Exchange</span>
+-->
+
+<!-- ╔══════════════════════════════════════════════╗ -->
+<!-- ║  PLATFORM PAGE — insert before .cta-ban     ║ -->
+<!-- ╚══════════════════════════════════════════════╝ -->
+
+<div class="pp" id="pp-crypto">
+
+  <!-- ─── HERO ─────────────────────────────────── -->
+  <section class="hero crypto-hero">
+    <div class="hero-in">
+
+      <!-- LEFT: copy -->
+      <div>
+        <div class="hero-eyebrow">
+          <span class="badge-tag">Blitz™</span>
+          <span class="hero-sub-label">Crypto Exchange Infrastructure</span>
+        </div>
+        <h1>Launch a crypto exchange.<br><em>Production-ready.</em></h1>
+        <p class="hero-desc">End-to-end crypto derivatives exchange platform — C++ matching engine, perpetual futures, options, liquidation engine, RMS, surveillance, full back office. Live reference: <strong>cosmic.trade</strong>, FIU-registered India, on this exact stack.</p>
+        <div class="hero-ctas">
+          <button class="btn-r" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book a live demo →</button>
+          <button class="btn-g">Talk to engineers</button>
+        </div>
+        <div class="h-stats">
+          <div class="h-stat">
+            <span class="h-sval">&lt;20<span class="unit">µs</span></span>
+            <span class="h-slbl">Order matching latency</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-sval">4M<span class="unit">+</span></span>
+            <span class="h-slbl">Orders/day · cosmic.trade</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-sval">200<span class="unit">x</span></span>
+            <span class="h-slbl">Max leverage · Live</span>
+          </div>
+          <div class="h-stat">
+            <span class="h-sval">12–18</span>
+            <span class="h-slbl">Weeks to launch</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: live panel -->
+      <div class="h-panel crypto-panel">
+        <div class="hp-hdr">
+          <span class="hp-title">cosmic.trade · Live Exchange</span>
+          <span class="hp-live"><span class="dot-green"></span>Active</span>
+        </div>
+
+        <!-- Ticker row -->
+        <div class="ticker-row">
+          <div class="ticker-item">
+            <span class="ti-name">BTC-PERP</span>
+            <span class="ti-price" id="btc-price">$67,420.50</span>
+            <span class="ti-chg green" id="btc-chg">+2.34%</span>
+          </div>
+          <div class="ticker-item">
+            <span class="ti-name">ETH-PERP</span>
+            <span class="ti-price" id="eth-price">$3,892.10</span>
+            <span class="ti-chg red" id="eth-chg">−0.87%</span>
+          </div>
+        </div>
+
+        <!-- Pipeline diagram -->
+        <div class="cp-pipeline">
+          <div class="cp-label">EXCHANGE PIPELINE</div>
+          <div class="pipeline-nodes">
+            <div class="pn">
+              <div class="pn-box">Feed<br>Handler</div>
+              <div class="pn-tag">TBT</div>
+            </div>
+            <div class="pn-arrow">→</div>
+            <div class="pn">
+              <div class="pn-box">Normaliser</div>
+              <div class="pn-tag">&lt;5µs</div>
+            </div>
+            <div class="pn-arrow">→</div>
+            <div class="pn">
+              <div class="pn-box active">Matching<br>Engine</div>
+              <div class="pn-tag red-tag">&lt;20µs</div>
+            </div>
+            <div class="pn-arrow">→</div>
+            <div class="pn">
+              <div class="pn-box">RMS</div>
+              <div class="pn-tag">&lt;1µs</div>
+            </div>
+            <div class="pn-arrow">→</div>
+            <div class="pn">
+              <div class="pn-box">OMS</div>
+              <div class="pn-tag">Live</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Engine status rows -->
+        <div class="cp-rows">
+          <div class="cp-row">
+            <span class="cpr-label">Options engine</span>
+            <span class="cpr-val green">● Active</span>
+          </div>
+          <div class="cp-row">
+            <span class="cpr-label">Liquidation engine</span>
+            <span class="cpr-val green">● Running</span>
+          </div>
+          <div class="cp-row">
+            <span class="cpr-label">Insurance fund</span>
+            <span class="cpr-val green">● Active</span>
+          </div>
+          <div class="cp-row">
+            <span class="cpr-label">Funding rate cycle</span>
+            <span class="cpr-val">8hr · Live</span>
+          </div>
+          <div class="cp-row">
+            <span class="cpr-label">Orders today</span>
+            <span class="cpr-val" id="orders-live">3,847,291</span>
+          </div>
+          <div class="cp-row">
+            <span class="cpr-label">KYC / Regulatory</span>
+            <span class="cpr-val amber">FIU-registered</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CLIENTS TRUST STRIP ──────────────────── -->
+  <div class="clients-strip">
+    <div class="cs-inner">
+      <span class="cs-label">Live deployments</span>
+      <div class="cs-divider"></div>
+      <div class="cs-logos">
+        <span class="cs-cl">cosmic.trade</span>
+        <span class="cs-dot">·</span>
+        <span class="cs-cl">Techvix</span>
+        <span class="cs-dot">·</span>
+        <span class="cs-cl">NEPSE</span>
+        <span class="cs-dot">·</span>
+        <span class="cs-cl">HDFC Sky</span>
+        <span class="cs-dot">·</span>
+        <span class="cs-cl">Zerodha</span>
+        <span class="cs-dot">·</span>
+        <span class="cs-cl">AliceBlue</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── CAPABILITIES (TABS) ───────────────────── -->
+  <section class="caps">
+    <div class="caps-in">
+      <div class="caps-hdr">
+        <div class="eyebrow">Blitz™ Capabilities</div>
+        <h2>Full exchange stack. Proven in production.</h2>
+        <p>Every system tested and live at cosmic.trade — not staged, not prototyped.</p>
+      </div>
+
+      <div class="cap-body">
+        <!-- Tab nav -->
+        <div class="cap-tabs">
+          <button class="ctab act" onclick="switchCryptoTab(0,this)">Matching Engine</button>
+          <button class="ctab" onclick="switchCryptoTab(1,this)">Perpetuals & Options</button>
+          <button class="ctab" onclick="switchCryptoTab(2,this)">Risk Management</button>
+          <button class="ctab" onclick="switchCryptoTab(3,this)">Trader Experience</button>
+          <button class="ctab" onclick="switchCryptoTab(4,this)">Back Office</button>
+        </div>
+
+        <!-- Tab panels -->
+        <div class="cap-panels">
+
+          <!-- TAB 0: Matching -->
+          <div class="cpanel act" id="ctab-0">
+            <div class="cpanel-grid">
+              <div class="cpanel-left">
+                <h3>C++ lock-free core. Deterministic under volatility.</h3>
+                <p>The matching engine is deliberately lean and deterministic — order processing remains low-latency under extreme load. Same core that powers NEPSE, adapted for 24/7 crypto with no scheduled downtime.</p>
+                <ul class="feat-list">
+                  <li>Market, Limit, Stop-Loss, Take-Profit, Trailing Stop, OCO, Iceberg</li>
+                  <li>Post-only, Reduce-only, IOC, FOK, GTC time-in-force flags</li>
+                  <li>Bracket orders with attached SL/TP legs</li>
+                  <li>FIX gateway for institutional flow + REST and WebSocket APIs</li>
+                  <li>Active-active across availability zones — hot replicas + journaled event log</li>
+                  <li>Cross and isolated margin modes, both supported natively</li>
+                </ul>
+                <div class="outcome-row">
+                  <span class="chip chip-g">cosmic.trade · 4M+ orders/day</span>
+                  <span class="chip chip-g">&lt;20µs latency · Live</span>
+                </div>
+              </div>
+              <div class="cpanel-right">
+                <!-- Latency visualiser -->
+                <div class="lat-panel">
+                  <div class="lat-title">STRATEGY EXECUTION LATENCY</div>
+                  <div class="lat-rows">
+                    <div class="lat-row"><span class="lr-name">Perpetual Market</span><div class="lr-bar"><div class="lr-fill" style="width:35%"></div></div><span class="lr-val">&lt;20µs</span></div>
+                    <div class="lat-row"><span class="lr-name">Options (European)</span><div class="lr-bar"><div class="lr-fill" style="width:42%"></div></div><span class="lr-val">&lt;25µs</span></div>
+                    <div class="lat-row"><span class="lr-name">Bracket + TP/SL</span><div class="lr-bar"><div class="lr-fill" style="width:38%"></div></div><span class="lr-val">&lt;22µs</span></div>
+                    <div class="lat-row"><span class="lr-name">IOC Sweep</span><div class="lr-bar"><div class="lr-fill" style="width:30%"></div></div><span class="lr-val">&lt;18µs</span></div>
+                    <div class="lat-row"><span class="lr-name">Iceberg Split</span><div class="lr-bar"><div class="lr-fill" style="width:50%"></div></div><span class="lr-val">&lt;28µs</span></div>
+                  </div>
+                  <div class="lat-stat-row">
+                    <div class="lsr"><span class="lsr-v">&lt;20µs</span><span class="lsr-l">P50 latency</span></div>
+                    <div class="lsr"><span class="lsr-v">24/7</span><span class="lsr-l">No downtime</span></div>
+                    <div class="lsr"><span class="lsr-v">4M+</span><span class="lsr-l">Orders/day</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 1: Perpetuals & Options -->
+          <div class="cpanel" id="ctab-1">
+            <div class="cpanel-grid">
+              <div class="cpanel-left">
+                <h3>Perpetual futures + options. Both live at cosmic.trade.</h3>
+                <p>Linear and inverse perpetuals with configurable leverage tiers up to 200x. European options with potential extension to American-style. Integrated into the same RMS and liquidation stack — not separate systems bolted on.</p>
+                <ul class="feat-list">
+                  <li>Linear and inverse perpetuals — configurable leverage up to 200x</li>
+                  <li>Funding rate mechanism with configurable 8hr / custom intervals</li>
+                  <li>Mark price and index price from aggregated external feeds</li>
+                  <li>European options — configurable underlying assets</li>
+                  <li>Greeks monitoring: Delta, Gamma, Theta, Vega — real-time per portfolio</li>
+                  <li>Both product types share same RMS, liquidation, and insurance fund</li>
+                </ul>
+                <div class="outcome-row">
+                  <span class="chip">Linear + Inverse</span>
+                  <span class="chip chip-r">Up to 200x</span>
+                  <span class="chip chip-g">Live at cosmic.trade</span>
+                </div>
+              </div>
+              <div class="cpanel-right">
+                <div class="perp-vis">
+                  <div class="lat-title">PRODUCT TYPES — LIVE</div>
+                  <div class="pv-row">
+                    <div class="pv-item active">
+                      <div class="pvi-badge">PERP</div>
+                      <div class="pvi-name">BTC-PERP Linear</div>
+                      <div class="pvi-stat">Leverage: 200x · Funding: 8hr</div>
+                      <span class="chip chip-g" style="margin-top:8px;font-size:10px">Live</span>
+                    </div>
+                    <div class="pv-item active">
+                      <div class="pvi-badge">PERP</div>
+                      <div class="pvi-name">ETH-PERP Linear</div>
+                      <div class="pvi-stat">Leverage: 100x · Funding: 8hr</div>
+                      <span class="chip chip-g" style="margin-top:8px;font-size:10px">Live</span>
+                    </div>
+                    <div class="pv-item">
+                      <div class="pvi-badge opt">OPT</div>
+                      <div class="pvi-name">BTC European Options</div>
+                      <div class="pvi-stat">Delta · Gamma · Theta · Vega</div>
+                      <span class="chip chip-b" style="margin-top:8px;font-size:10px">Active</span>
+                    </div>
+                  </div>
+                  <div class="pv-funding">
+                    <span class="pvf-label">Funding rate engine</span>
+                    <span class="pvf-val green">● 8hr cycle running</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Risk -->
+          <div class="cpanel" id="ctab-2">
+            <div class="cpanel-grid">
+              <div class="cpanel-left">
+                <h3>Real-time RMS. Built for crypto derivatives, not retrofitted from equities.</h3>
+                <p>Every order flows through OMS performing pre-trade risk checks before the matching engine. RMS maintains real-time positions, margin, unrealised P&L — continuously updated on every fill or market move.</p>
+                <ul class="feat-list">
+                  <li>Pre-trade checks: leverage limits, margin availability, instrument controls</li>
+                  <li>Continuous mark-to-market — real-time MTM on every open position</li>
+                  <li>Automatic margin calls and liquidation at configurable thresholds</li>
+                  <li>Insurance fund absorbs losses when liquidation price breached</li>
+                  <li>Auto-deleveraging (ADL) as last-resort backstop — built in, not bolted on</li>
+                  <li>Greeks monitoring real-time per position and portfolio</li>
+                </ul>
+                <div class="outcome-row">
+                  <span class="chip chip-g">Live at cosmic.trade</span>
+                  <span class="chip chip-g">Auto-liquidation in production</span>
+                </div>
+              </div>
+              <div class="cpanel-right">
+                <div class="rms-vis">
+                  <div class="lat-title">RISK CONTROL LAYERS</div>
+                  <div class="rms-layers">
+                    <div class="rms-layer l1"><span class="rl-ico">⚡</span><span class="rl-name">Pre-Trade Check</span><span class="rl-time">&lt;1µs</span></div>
+                    <div class="rms-arrow">↓</div>
+                    <div class="rms-layer l2"><span class="rl-ico">⚙</span><span class="rl-name">Matching Engine</span><span class="rl-time">&lt;20µs</span></div>
+                    <div class="rms-arrow">↓</div>
+                    <div class="rms-layer l3"><span class="rl-ico">📊</span><span class="rl-name">Real-time MTM</span><span class="rl-time">Continuous</span></div>
+                    <div class="rms-arrow">↓</div>
+                    <div class="rms-layer l4"><span class="rl-ico">🛡</span><span class="rl-name">Liquidation Engine</span><span class="rl-time">Auto-trigger</span></div>
+                    <div class="rms-arrow">↓</div>
+                    <div class="rms-layer l5"><span class="rl-ico">🏦</span><span class="rl-name">Insurance Fund + ADL</span><span class="rl-time">Backstop</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Trader Experience -->
+          <div class="cpanel" id="ctab-3">
+            <div class="cpanel-grid">
+              <div class="cpanel-left">
+                <h3>TradingView-grade interface. Web, iOS, Android. White-label ready.</h3>
+                <p>The trader experience is a complete product — not a reference UI. TradingView-class charting, full order types, real-time positions, margin, P&L, funding accruals, and embedded live-chat. All live at cosmic.trade.</p>
+                <ul class="feat-list">
+                  <li>Web trading terminal — TradingView-grade charting, all order types</li>
+                  <li>iOS and Android native apps — production performance</li>
+                  <li>Pro terminal for market makers — advanced order routing</li>
+                  <li>Real-time positions, margin, unrealised P&L, funding accruals, liquidation price</li>
+                  <li>Public REST and WebSocket APIs — market data + trading</li>
+                  <li>Embedded live-chat support — bot triage + human handover, built-in</li>
+                </ul>
+                <div class="outcome-row">
+                  <span class="chip chip-g">cosmic.trade · Live trader-facing</span>
+                  <span class="chip chip-b">iOS + Android · In production</span>
+                </div>
+              </div>
+              <div class="cpanel-right">
+                <div class="ux-vis">
+                  <div class="lat-title">PLATFORMS — cosmic.trade</div>
+                  <div class="ux-platforms">
+                    <div class="ux-plat"><div class="uxp-ico">🖥</div><div class="uxp-name">Web Terminal</div><div class="uxp-stat">TradingView charts · All order types</div></div>
+                    <div class="ux-plat"><div class="uxp-ico">📱</div><div class="uxp-name">iOS App</div><div class="uxp-stat">Native performance · Live at cosmic.trade</div></div>
+                    <div class="ux-plat"><div class="uxp-ico">📱</div><div class="uxp-name">Android App</div><div class="uxp-stat">Native performance · Live at cosmic.trade</div></div>
+                    <div class="ux-plat"><div class="uxp-ico">⚡</div><div class="uxp-name">Pro Terminal</div><div class="uxp-stat">Market makers · Advanced routing</div></div>
+                  </div>
+                  <div class="ux-api">
+                    <span class="chip chip-b">REST API</span>
+                    <span class="chip chip-b">WebSocket</span>
+                    <span class="chip chip-b">FIX Gateway</span>
+                    <span class="chip">Up to 200x leverage</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Back Office -->
+          <div class="cpanel" id="ctab-4">
+            <div class="cpanel-grid">
+              <div class="cpanel-left">
+                <h3>Full operator stack. Surveillance, treasury, KYC, reporting.</h3>
+                <p>Running a crypto exchange operationally is harder than building the matching engine. Blitz includes full operator tooling — all in production at cosmic.trade under FIU-registered framework.</p>
+                <ul class="feat-list">
+                  <li>Real-time surveillance: wash trades, spoofing, layering, circular trading</li>
+                  <li>Configurable fee schedule — maker/taker, VIP tiers, referral overrides</li>
+                  <li>Fiat treasury: internal ledger, reconciliation against bank + PSP files</li>
+                  <li>KYC/AML: pluggable per-jurisdiction — India: PAN/Aadhaar + Video KYC live</li>
+                  <li>Listing pipeline: new contract parameters, leverage, fee, risk limits</li>
+                  <li>Regulator-ready exports — immutable audit trail of every decision</li>
+                </ul>
+                <div class="outcome-row">
+                  <span class="chip chip-g">FIU-registered · India live</span>
+                  <span class="chip chip-g">Audit-grade · In production</span>
+                </div>
+              </div>
+              <div class="cpanel-right">
+                <div class="back-vis">
+                  <div class="lat-title">OPERATOR MODULES</div>
+                  <div class="bv-grid">
+                    <div class="bv-item"><span class="bvi-ico">👁</span><span class="bvi-name">Surveillance</span><span class="bvi-stat">Real-time · Wash + Spoof detection</span></div>
+                    <div class="bv-item"><span class="bvi-ico">💰</span><span class="bvi-name">Fiat Treasury</span><span class="bvi-stat">INR-native · Bank reconciliation</span></div>
+                    <div class="bv-item"><span class="bvi-ico">🪪</span><span class="bvi-name">KYC / AML</span><span class="bvi-stat">PAN · Aadhaar · Video KYC · Live</span></div>
+                    <div class="bv-item"><span class="bvi-ico">📋</span><span class="bvi-name">Audit Trail</span><span class="bvi-stat">Immutable · Every action logged</span></div>
+                    <div class="bv-item"><span class="bvi-ico">🏷</span><span class="bvi-name">Fee Engine</span><span class="bvi-stat">Maker/Taker · VIP tiers · Referral</span></div>
+                    <div class="bv-item"><span class="bvi-ico">📊</span><span class="bvi-name">Regulator Export</span><span class="bvi-stat">FIU-ready · Jurisdiction-mapped</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /cap-panels -->
+      </div><!-- /cap-body -->
+    </div>
+  </section>
+
+  <!-- ─── ENT / FEATURE GRID ────────────────────── -->
+  <section class="ent">
+    <div class="ent-in">
+      <div class="ent-hdr">
+        <div class="eyebrow">Why Blitz™</div>
+        <h2>Everything a crypto exchange needs. Nothing left to integrate.</h2>
+        <p>Six production-grade systems in one stack. Tested and live at cosmic.trade.</p>
+      </div>
+
+      <div class="feat-grid fg3">
+
+        <div class="feat-card">
+          <div class="fc-ic">⚡</div>
+          <div class="fc-title">C++ Lock-Free Matching Core</div>
+          <div class="fc-desc">Deterministic under volatility. Same engine that powers NEPSE. Persistent session state, hot-standby replication, NATS messaging. No scheduled downtime.</div>
+          <div class="fc-chips">
+            <span class="chip chip-r">&lt;20µs</span>
+            <span class="chip">C++ lock-free</span>
+            <span class="chip chip-g">24/7 · Live</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="fc-ic">∞</div>
+          <div class="fc-title">Perpetual Futures Engine</div>
+          <div class="fc-desc">Linear and inverse perpetuals. Configurable leverage up to 200x. Funding rate mechanism with configurable intervals. Mark and index price from aggregated feeds.</div>
+          <div class="fc-chips">
+            <span class="chip">Linear + Inverse</span>
+            <span class="chip chip-r">Up to 200x</span>
+            <span class="chip chip-g">Funding rate live</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="fc-ic">📊</div>
+          <div class="fc-title">Options Engine</div>
+          <div class="fc-desc">European options on configurable underlying assets. Extension to American-style available. Integrated with the same RMS and liquidation stack as perpetuals — not a bolt-on.</div>
+          <div class="fc-chips">
+            <span class="chip">European options</span>
+            <span class="chip chip-b">Greeks real-time</span>
+            <span class="chip chip-g">Integrated RMS</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="fc-ic">🛡</div>
+          <div class="fc-title">Liquidation & Insurance Fund</div>
+          <div class="fc-desc">Liquidation engine, insurance fund, and auto-deleveraging (ADL) built in. Cross and isolated margin modes. Real-time mark-to-market with automatic margin calls.</div>
+          <div class="fc-chips">
+            <span class="chip">ADL built-in</span>
+            <span class="chip">Insurance fund</span>
+            <span class="chip chip-g">Real-time MTM</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="fc-ic">🌍</div>
+          <div class="fc-title">12–18 Weeks to Launch</div>
+          <div class="fc-desc">From signed agreement to public launch. KYC, payment rails, and regulatory integration for India, MENA, SEA, EU, LATAM mapped and ready. In-house build: 18–24 months, $8–15M.</div>
+          <div class="fc-chips">
+            <span class="chip chip-g">12–18 weeks</span>
+            <span class="chip">Multi-jurisdiction</span>
+            <span class="chip chip-r">FIU-ready</span>
+          </div>
+        </div>
+
+        <div class="feat-card">
+          <div class="fc-ic">📈</div>
+          <div class="fc-title">4M+ Orders/Day · Proven</div>
+          <div class="fc-desc">cosmic.trade absorbs ~4 million order requests per day with substantial headroom in matching and risk layers. Not a benchmark. A live daily production number.</div>
+          <div class="fc-chips">
+            <span class="chip chip-g">Live production</span>
+            <span class="chip">Substantial headroom</span>
+            <span class="chip chip-r">cosmic.trade</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROOF — cosmic.trade case study ─────── -->
+  <section class="proof-section">
+    <div class="proof-in">
+      <div class="eyebrow" style="text-align:center;margin-bottom:12px">From live deployments</div>
+      <h2 style="text-align:center;margin-bottom:8px">cosmic.trade. Not a demo. Not a pilot.</h2>
+      <p style="text-align:center;color:var(--g500);max-width:540px;margin:0 auto 40px">An FIU-registered Indian crypto derivatives exchange running on the Blitz stack in production — every day.</p>
+
+      <div class="proof-card">
+        <div class="pc-left">
+          <div class="pc-badge">FIU-registered · India · Live</div>
+          <h3>cosmic.trade</h3>
+          <p>Operated by Eclipton Technologies under Government of India framework. Perpetual futures, options, 200x leverage, INR-native fiat integration, Indian KYC (PAN/Aadhaar + Video KYC), 4M+ order requests per day.</p>
+          <div class="outcomes">
+            <div class="outcome">
+              <div class="oico"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#20A030" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#20A030" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="otxt"><strong>Regulatory operability</strong> — Running inside India under FIU-registered structure. Not offshore, not grey zone.</div>
+            </div>
+            <div class="outcome">
+              <div class="oico"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#20A030" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#20A030" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="otxt"><strong>Production scale</strong> — 4M+ order requests/day with substantial headroom in matching and risk layers.</div>
+            </div>
+            <div class="outcome">
+              <div class="oico"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#20A030" stroke-width="1.5"/><path d="M6 10l3 3 5-5" stroke="#20A030" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></div>
+              <div class="otxt"><strong>INR-native fiat</strong> — Indian banking rails, INR-denominated margining, TDS handling. Already solved.</div>
+            </div>
+          </div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-stats">
+            <div class="pcs-row"><span class="pcs-lbl">Exchange type</span><span class="pcs-val">Crypto derivatives</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">Geography</span><span class="pcs-val">India · FIU-registered</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">Products</span><span class="pcs-val">Perpetuals + Options</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">Max leverage</span><span class="pcs-val red">200x</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">Daily orders</span><span class="pcs-val">4M+ orders/day</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">Fiat</span><span class="pcs-val">INR-native</span></div>
+            <div class="pcs-row"><span class="pcs-lbl">KYC</span><span class="pcs-val">PAN · Aadhaar · Video KYC</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other deployments -->
+      <div class="dep-grid">
+        <div class="dep-card">
+          <div class="dep-name">cosmic.trade</div>
+          <div class="dep-type">Crypto derivatives · India · FIU-registered</div>
+          <div class="dep-detail">Perpetual futures + Options · 200x leverage · INR fiat</div>
+          <span class="chip chip-g" style="margin-top:10px;font-size:10px">Live</span>
+        </div>
+        <div class="dep-card">
+          <div class="dep-name">Techvix</div>
+          <div class="dep-type">CFD Platform · Derivatives-grade</div>
+          <div class="dep-detail">CFD matching · F&O RMS · Real-time leverage risk</div>
+          <span class="chip chip-g" style="margin-top:10px;font-size:10px">Live</span>
+        </div>
+        <div class="dep-card">
+          <div class="dep-name">NEPSE</div>
+          <div class="dep-type">National Stock Exchange · Nepal</div>
+          <div class="dep-detail">Equities · Same Optre matching core · National scale</div>
+          <span class="chip chip-g" style="margin-top:10px;font-size:10px">Live</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHO IS IT FOR ─────────────────────────── -->
+  <section class="ent usecase-section">
+    <div class="ent-in">
+      <div class="ent-hdr">
+        <div class="eyebrow">Who it's for</div>
+        <h2>One engine. Every crypto market structure.</h2>
+      </div>
+      <div class="feat-grid fg3">
+        <div class="feat-card"><div class="fc-ic">🔄</div><div class="fc-title">Crypto Derivatives Exchange</div><div class="fc-desc">Perpetuals + options. Fiat-collateralised. Regulatory-framework ready. Live reference: cosmic.trade. Configurable leverage up to 200x.</div><div class="fc-chips"><span class="chip chip-r">cosmic.trade ref</span><span class="chip">FIU-ready</span></div></div>
+        <div class="feat-card"><div class="fc-ic">🪙</div><div class="fc-title">Spot Crypto Exchange</div><div class="fc-desc">Multi-asset spot, real-time collateral risk, digital asset market data dissemination. Same matching core, adapted order flow.</div><div class="fc-chips"><span class="chip">Multi-asset</span><span class="chip chip-b">Real-time risk</span></div></div>
+        <div class="feat-card"><div class="fc-ic">🌍</div><div class="fc-title">Regional Crypto Venue</div><div class="fc-desc">India, MENA, SEA, EU, LATAM. KYC, payment rails, and regulatory integration mapped per jurisdiction. No starting from scratch.</div><div class="fc-chips"><span class="chip">Multi-jurisdiction</span><span class="chip chip-g">KYC-ready</span></div></div>
+        <div class="feat-card"><div class="fc-ic">🏦</div><div class="fc-title">Institutional Crypto Platform</div><div class="fc-desc">FIX gateway, sub-20µs matching, pro terminal, SPAN-style margining, Greeks monitoring. Built for institutional desks, not retail apps.</div><div class="fc-chips"><span class="chip">FIX gateway</span><span class="chip chip-r">&lt;20µs</span></div></div>
+        <div class="feat-card"><div class="fc-ic">🏷</div><div class="fc-title">White-label Exchange</div><div class="fc-desc">Full white-label with your brand. 12–18 weeks to public launch. Fraction of the build cost vs. in-house. Your product, our infrastructure.</div><div class="fc-chips"><span class="chip chip-g">12–18 weeks</span><span class="chip">Full white-label</span></div></div>
+        <div class="feat-card cta-card"><div class="fc-ic">→</div><div class="fc-title">Not sure which fits?</div><div class="fc-desc">Bring your geography, regulatory model, product scope. Talk to a Tradelab engineer — no sales deck, a real technical conversation.</div><button class="btn-r" style="margin-top:12px;font-size:12px;padding:8px 16px" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Book a call →</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TECH ARCHITECTURE ─────────────────────── -->
+  <section class="arch-section">
+    <div class="arch-in">
+      <div class="eyebrow" style="margin-bottom:12px">Architecture</div>
+      <h2>Four-layer stack. No weak links.</h2>
+      <p style="color:var(--g500);margin-bottom:36px;max-width:520px">C++ matching core through to operator admin console. Every layer purpose-built for crypto derivatives at production scale.</p>
+
+      <div class="arch-flow-wrap">
+        <div class="af-node">
+          <div class="afn-title">Exchange Layer</div>
+          <div class="afn-items">Matching Engine · Perp Engine · Options Engine · Mark/Index Price · Funding Rate · Liquidation · Insurance Fund</div>
+        </div>
+        <div class="af-arrow">→</div>
+        <div class="af-node">
+          <div class="afn-title">OMS / RMS</div>
+          <div class="afn-items">Pre-trade risk · Real-time positions · Margin tracking · Continuous MTM · Greeks · ADL engine</div>
+        </div>
+        <div class="af-arrow">→</div>
+        <div class="af-node">
+          <div class="afn-title">CMS</div>
+          <div class="afn-items">Identity · Registration · 2FA/SSO · KYC orchestration · Sessions · Entitlements · RBAC</div>
+        </div>
+        <div class="af-arrow">→</div>
+        <div class="af-node">
+          <div class="afn-title">Frontend + APIs</div>
+          <div class="afn-items">Web terminal · iOS · Android · REST/WS/FIX APIs · Operator console · Surveillance dashboard</div>
+        </div>
+      </div>
+
+      <div class="arch-tech-row">
+        <span class="atr-item"><strong>Backend:</strong> C++ lock-free · NATS messaging</span>
+        <span class="atr-sep">·</span>
+        <span class="atr-item"><strong>Replication:</strong> Active-active multi-AZ</span>
+        <span class="atr-sep">·</span>
+        <span class="atr-item"><strong>Event log:</strong> Journaled · Deterministic replay</span>
+        <span class="atr-sep">·</span>
+        <span class="atr-item"><strong>Uptime:</strong> 24/7 · No maintenance windows</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SECURITY ──────────────────────────────── -->
+  <section class="security">
+    <div class="sec-in">
+      <div class="sec-text">
+        <h2>Security & Compliance</h2>
+        <p>Every Blitz™ deployment includes end-to-end encryption, immutable audit trails, and regulatory-grade reporting. FIU-registered deployment live at cosmic.trade.</p>
+      </div>
+      <div class="sbadges">
+        <div class="sbadge"><div class="sbadge-ico">🏅</div><div><div class="sbadge-n">ISO 27001:2022</div><div class="sbadge-d">Information security</div></div></div>
+        <div class="sbadge"><div class="sbadge-ico">✅</div><div><div class="sbadge-n">ISO 9001:2015</div><div class="sbadge-d">Quality management</div></div></div>
+        <div class="sbadge"><div class="sbadge-ico">🏛</div><div><div class="sbadge-n">FIU-registered</div><div class="sbadge-d">India · Live deployment</div></div></div>
+        <div class="sbadge"><div class="sbadge-ico">🔍</div><div><div class="sbadge-n">VAPT Annual</div><div class="sbadge-d">Pen test certified</div></div></div>
+        <div class="sbadge"><div class="sbadge-ico">🔒</div><div><div class="sbadge-n">AES-256 + TLS 1.3</div><div class="sbadge-d">Encryption standard</div></div></div>
+        <div class="sbadge"><div class="sbadge-ico">📋</div><div><div class="sbadge-n">Audit-grade log</div><div class="sbadge-d">Every action immutable</div></div></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /pp-crypto -->
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  CSS — paste into the <style> block of All-Platform HTML   -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<style id="blitz-styles">
+
+/* ── Hero extras ── */
+.crypto-hero { background: var(--g50); }
+.hero-eyebrow { display:flex; align-items:center; gap:8px; margin-bottom:14px; }
+.badge-tag { background:var(--redbg); color:var(--red); border:1px solid var(--redborder); border-radius:4px; padding:2px 8px; font-size:11px; font-weight:700; letter-spacing:.05em; }
+.hero-sub-label { font-size:12px; color:var(--g400); font-weight:500; letter-spacing:.03em; }
+.hero-desc { color:var(--g700); font-size:15px; line-height:1.65; margin-bottom:22px; max-width:480px; }
+.hero-ctas { display:flex; gap:10px; margin-bottom:28px; }
+.h-stats { display:flex; gap:0; border-top:1px solid var(--g100); padding-top:20px; }
+.h-stat { padding:0 20px 0 0; margin-right:20px; border-right:1px solid var(--g100); }
+.h-stat:last-child { border-right:none; }
+.h-sval { display:block; font-size:22px; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+.h-sval .unit { font-size:14px; color:var(--red); font-weight:700; }
+.h-slbl { display:block; font-size:11px; color:var(--g400); margin-top:2px; }
+
+/* ── Crypto panel ── */
+.crypto-panel { background:#fff; border-radius:var(--rx) var(--rx) 0 0; border:1px solid var(--g100); border-bottom:none; padding:0; overflow:hidden; box-shadow:0 4px 24px rgba(0,0,0,.06); }
+.hp-hdr { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--g100); background:var(--g50); }
+.hp-title { font-size:12px; font-weight:600; color:var(--ink); }
+.hp-live { display:flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:var(--green); }
+.dot-green { width:6px; height:6px; background:var(--green); border-radius:50%; animation:blink 1.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+.ticker-row { display:flex; gap:0; border-bottom:1px solid var(--g100); }
+.ticker-item { flex:1; padding:10px 14px; border-right:1px solid var(--g100); }
+.ticker-item:last-child { border-right:none; }
+.ti-name { display:block; font-size:10px; font-weight:700; color:var(--g400); letter-spacing:.06em; margin-bottom:3px; }
+.ti-price { display:block; font-size:14px; font-weight:700; color:var(--ink); font-family:'DM Mono',monospace; }
+.ti-chg { display:block; font-size:11px; font-weight:600; margin-top:1px; }
+.ti-chg.green { color:var(--green); }
+.ti-chg.red { color:var(--red); }
+
+.cp-pipeline { padding:12px 14px 8px; border-bottom:1px solid var(--g100); }
+.cp-label { font-size:9px; letter-spacing:.1em; color:var(--g400); font-weight:600; text-transform:uppercase; margin-bottom:8px; }
+.pipeline-nodes { display:flex; align-items:center; gap:0; overflow-x:auto; }
+.pn { text-align:center; }
+.pn-box { font-size:10px; font-weight:600; color:var(--g700); background:var(--g50); border:1px solid var(--g100); border-radius:4px; padding:5px 8px; line-height:1.3; }
+.pn-box.active { background:var(--redbg); border-color:var(--redborder); color:var(--red); }
+.pn-tag { font-size:9px; color:var(--g400); text-align:center; margin-top:3px; }
+.pn-tag.red-tag { color:var(--red); font-weight:600; }
+.pn-arrow { font-size:11px; color:var(--g300); padding:0 4px; flex-shrink:0; }
+
+.cp-rows { padding:8px 14px; }
+.cp-row { display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid var(--g50); font-size:12px; }
+.cp-row:last-child { border-bottom:none; }
+.cpr-label { color:var(--g500); }
+.cpr-val { font-weight:600; color:var(--ink); font-family:'DM Mono',monospace; font-size:11px; }
+.cpr-val.green { color:var(--green); }
+.cpr-val.amber { color:#D97706; }
+
+/* ── Clients strip ── */
+.clients-strip { background:#fff; border-top:1px solid var(--g100); border-bottom:1px solid var(--g100); padding:14px var(--pad); }
+.cs-inner { max-width:var(--max); margin:0 auto; display:flex; align-items:center; gap:16px; }
+.cs-label { font-size:11px; color:var(--g400); font-weight:600; letter-spacing:.05em; text-transform:uppercase; white-space:nowrap; }
+.cs-divider { width:1px; height:16px; background:var(--g200); flex-shrink:0; }
+.cs-logos { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.cs-cl { font-size:13px; font-weight:600; color:var(--g500); }
+.cs-dot { color:var(--g300); }
+
+/* ── Capabilities / tabs ── */
+.caps-in { max-width:var(--max); margin:0 auto; padding:72px var(--pad); }
+.caps-hdr { margin-bottom:36px; }
+.caps-hdr .eyebrow { color:var(--red); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; margin-bottom:8px; }
+.caps-hdr h2 { font-size:28px; font-weight:800; letter-spacing:-.02em; margin-bottom:8px; }
+.caps-hdr p { color:var(--g500); font-size:15px; }
+.cap-tabs { display:flex; gap:0; border-bottom:1px solid var(--g100); margin-bottom:32px; overflow-x:auto; }
+.ctab { padding:11px 18px; background:transparent; border:none; border-bottom:2.5px solid transparent; color:var(--g400); font-size:13px; font-weight:600; cursor:pointer; white-space:nowrap; margin-bottom:-1px; transition:color .15s, border-color .15s; font-family:'DM Sans',sans-serif; }
+.ctab:hover { color:var(--ink); }
+.ctab.act { color:var(--red); border-bottom-color:var(--red); }
+.cpanel { display:none; }
+.cpanel.act { display:block; }
+.cpanel-grid { display:grid; grid-template-columns:1fr 360px; gap:40px; align-items:start; }
+.cpanel-left h3 { font-size:20px; font-weight:800; letter-spacing:-.02em; margin-bottom:10px; line-height:1.3; }
+.cpanel-left p { color:var(--g500); font-size:14px; line-height:1.65; margin-bottom:18px; }
+.feat-list { list-style:none; margin-bottom:20px; }
+.feat-list li { padding:7px 0; font-size:13.5px; color:var(--g700); border-bottom:1px solid var(--g50); display:flex; align-items:flex-start; gap:8px; }
+.feat-list li::before { content:'✓'; color:var(--green); font-weight:700; font-size:12px; flex-shrink:0; margin-top:1px; }
+.outcome-row { display:flex; flex-wrap:wrap; gap:6px; }
+
+/* ── Visualiser panels ── */
+.lat-panel,.perp-vis,.rms-vis,.ux-vis,.back-vis { background:var(--g50); border:1px solid var(--g100); border-radius:var(--r); padding:16px; }
+.lat-title { font-size:9px; letter-spacing:.1em; color:var(--g400); font-weight:700; text-transform:uppercase; margin-bottom:12px; }
+.lat-rows { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
+.lat-row { display:flex; align-items:center; gap:8px; }
+.lr-name { font-size:11px; color:var(--g500); width:110px; flex-shrink:0; }
+.lr-bar { flex:1; height:5px; background:var(--g100); border-radius:3px; overflow:hidden; }
+.lr-fill { height:100%; background:var(--red); border-radius:3px; }
+.lr-val { font-size:11px; font-weight:700; color:var(--red); font-family:'DM Mono',monospace; width:46px; text-align:right; }
+.lat-stat-row { display:flex; gap:0; border-top:1px solid var(--g100); padding-top:12px; }
+.lsr { flex:1; text-align:center; }
+.lsr-v { display:block; font-size:16px; font-weight:800; color:var(--ink); letter-spacing:-.02em; }
+.lsr-l { display:block; font-size:10px; color:var(--g400); margin-top:2px; }
+
+.pv-row { display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.pv-item { padding:10px 12px; background:#fff; border:1px solid var(--g100); border-radius:6px; }
+.pv-item.active { border-color:var(--redborder); background:var(--redbg); }
+.pvi-badge { font-size:9px; font-weight:700; letter-spacing:.1em; color:var(--g400); margin-bottom:3px; }
+.pvi-badge.opt { color:var(--blue); }
+.pvi-name { font-size:12px; font-weight:700; color:var(--ink); }
+.pvi-stat { font-size:11px; color:var(--g500); margin-top:2px; }
+.pv-funding { display:flex; justify-content:space-between; padding-top:10px; border-top:1px solid var(--g100); font-size:11px; }
+.pvf-label { color:var(--g500); }
+.pvf-val.green { color:var(--green); font-weight:600; }
+
+.rms-layers { display:flex; flex-direction:column; gap:0; }
+.rms-layer { display:flex; align-items:center; gap:10px; padding:8px 10px; background:#fff; border:1px solid var(--g100); border-radius:6px; }
+.rms-arrow { text-align:center; color:var(--g300); font-size:14px; margin:2px 0; }
+.l1 { border-color:var(--redborder); background:var(--redbg); }
+.l2,.l3 { border-color:var(--g100); }
+.l4 { border-color:rgba(245,158,11,.3); background:rgba(245,158,11,.05); }
+.l5 { border-color:rgba(59,91,219,.2); background:var(--bluebg); }
+.rl-ico { font-size:14px; }
+.rl-name { flex:1; font-size:12px; font-weight:600; color:var(--ink); }
+.rl-time { font-size:10px; color:var(--g400); font-family:'DM Mono',monospace; }
+
+.ux-platforms { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.ux-plat { padding:10px; background:#fff; border:1px solid var(--g100); border-radius:6px; }
+.uxp-ico { font-size:18px; margin-bottom:4px; }
+.uxp-name { font-size:12px; font-weight:700; color:var(--ink); }
+.uxp-stat { font-size:10px; color:var(--g500); margin-top:2px; }
+.ux-api { display:flex; flex-wrap:wrap; gap:5px; }
+
+.bv-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.bv-item { padding:10px; background:#fff; border:1px solid var(--g100); border-radius:6px; }
+.bvi-ico { font-size:16px; margin-bottom:4px; }
+.bvi-name { font-size:12px; font-weight:700; color:var(--ink); }
+.bvi-stat { font-size:10px; color:var(--g500); margin-top:2px; }
+
+/* ── Proof section ── */
+.proof-section { background:var(--g50); padding:72px var(--pad); }
+.proof-in { max-width:var(--max); margin:0 auto; }
+.proof-card { display:grid; grid-template-columns:1fr 280px; gap:32px; background:#fff; border:1px solid var(--g100); border-radius:var(--rl); padding:32px; margin-bottom:24px; box-shadow:0 2px 12px rgba(0,0,0,.04); }
+.pc-badge { display:inline-block; background:var(--greenbg); color:var(--green); border:1px solid var(--greenborder); border-radius:4px; font-size:10px; font-weight:700; padding:2px 8px; letter-spacing:.04em; margin-bottom:10px; }
+.proof-card h3 { font-size:22px; font-weight:800; margin-bottom:8px; letter-spacing:-.02em; }
+.proof-card p { font-size:14px; color:var(--g500); line-height:1.65; margin-bottom:20px; }
+.pc-stats { background:var(--g50); border-radius:var(--r); overflow:hidden; border:1px solid var(--g100); }
+.pcs-row { display:flex; justify-content:space-between; padding:10px 14px; border-bottom:1px solid var(--g100); font-size:12px; }
+.pcs-row:last-child { border-bottom:none; }
+.pcs-lbl { color:var(--g400); }
+.pcs-val { font-weight:600; color:var(--ink); font-family:'DM Mono',monospace; font-size:11px; }
+.pcs-val.red { color:var(--red); }
+.dep-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:0; }
+.dep-card { background:#fff; border:1px solid var(--g100); border-radius:var(--r); padding:20px; }
+.dep-name { font-size:15px; font-weight:800; color:var(--ink); margin-bottom:4px; }
+.dep-type { font-size:12px; color:var(--g500); margin-bottom:4px; }
+.dep-detail { font-size:12px; color:var(--g400); }
+
+/* ── Arch section ── */
+.arch-section { padding:72px var(--pad); background:#fff; }
+.arch-in { max-width:var(--max); margin:0 auto; }
+.arch-in h2 { font-size:28px; font-weight:800; letter-spacing:-.02em; margin-bottom:8px; }
+.arch-flow-wrap { display:flex; align-items:stretch; gap:0; margin-bottom:24px; overflow-x:auto; }
+.af-node { flex:1; background:var(--g50); border:1px solid var(--g100); border-radius:var(--r); padding:16px 18px; min-width:180px; }
+.afn-title { font-size:12px; font-weight:700; color:var(--ink); margin-bottom:8px; }
+.afn-items { font-size:11px; color:var(--g500); line-height:1.7; }
+.af-arrow { display:flex; align-items:center; padding:0 8px; color:var(--g300); font-size:18px; flex-shrink:0; }
+.arch-tech-row { display:flex; flex-wrap:wrap; gap:6px 0; border-top:1px solid var(--g100); padding-top:16px; font-size:12.5px; color:var(--g500); align-items:center; }
+.atr-item { padding:0 12px; }
+.atr-item:first-child { padding-left:0; }
+.atr-sep { color:var(--g200); }
+.atr-item strong { color:var(--ink); }
+
+/* ── CTA card variant ── */
+.feat-card.cta-card { background:var(--redbg); border-color:var(--redborder); }
+
+/* ── Responsive ── */
+@media(max-width:900px){
+  .cpanel-grid { grid-template-columns:1fr; }
+  .proof-card { grid-template-columns:1fr; }
+  .dep-grid { grid-template-columns:1fr 1fr; }
+  .arch-flow-wrap { flex-direction:column; }
+  .af-arrow { transform:rotate(90deg); padding:4px 0; }
+  .pipeline-nodes { gap:2px; }
+}
+</style>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!--  JS — paste into the <script> block of All-Platform HTML   -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<script id="blitz-js">
+/* ── Crypto tab switcher ── */
+function switchCryptoTab(idx, btn) {
+  document.querySelectorAll('.ctab').forEach((b,i) => b.classList.toggle('act', i===idx));
+  document.querySelectorAll('.cpanel').forEach((p,i) => p.classList.toggle('act', i===idx));
+}
+
+/* ── Live ticker ── */
+(function() {
+  let btc = 67420.50, eth = 3892.10;
+  function rnd(a,b){ return a + Math.random()*(b-a); }
+  setInterval(function(){
+    btc += rnd(-90,90); eth += rnd(-18,18);
+    const bp = document.getElementById('btc-price');
+    const ep = document.getElementById('eth-price');
+    const bc = document.getElementById('btc-chg');
+    const ec = document.getElementById('eth-chg');
+    if(bp) bp.textContent = '$' + btc.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    if(ep) ep.textContent = '$' + eth.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const bChg = ((btc-65900)/65900*100).toFixed(2);
+    const eChg = ((eth-3926)/3926*100).toFixed(2);
+    if(bc){ bc.textContent = (bChg>=0?'+':'')+bChg+'%'; bc.className='ti-chg '+(bChg>=0?'green':'red'); }
+    if(ec){ ec.textContent = (eChg>=0?'+':'')+eChg+'%'; ec.className='ti-chg '+(eChg>=0?'green':'red'); }
+  }, 1400);
+
+  let orders = 3847291;
+  setInterval(function(){
+    orders += Math.floor(rnd(80,240));
+    const el = document.getElementById('orders-live');
+    if(el) el.textContent = orders.toLocaleString();
+  }, 900);
+})();
+</script>
+
+
+<!-- CTA BANNER -->
+<div class="cta-ban" id="cta">
+  <div class="cta-ban-in">
+    <h2>Launch your crypto exchange.<br><em>On proven infrastructure.</em></h2>
+    <p>cosmic.trade is the reference. Talk to a Tradelab engineer — bring your geography, regulatory model, product scope. No slides. A real technical conversation.</p>
+    <div class="cta-btns">
+      <button class="btn-r" style="padding:12px 28px;font-size:14px">Book a live demo →</button>
+      <button class="btn-lt">Talk to the team</button>
+    </div>
+    <div class="cta-trust">
+      <span class="cti">cosmic.trade · FIU-registered · India</span>
+      <span class="cti">·</span>
+      <span class="cti">Techvix · CFD Platform · Live</span>
+      <span class="cti">·</span>
+      <span class="cti">NEPSE · National Exchange · Live</span>
+      <span class="cti">·</span>
+      <span class="cti">ISO 27001:2022</span>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-top">
+      <div class="ft-brand">
+        <div class="ft-brand-n">tradelab</div>
+        <p>Building trading infrastructure for India's brokers, banks and exchanges since 2012. ISO 9001:2015 &amp; ISO 27001:2022 certified.</p>
+      </div>
+      <div class="ft-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#">PRIMUS™ OMS &amp; RMS</a></li>
+          <li><a href="#">PI Trading Platform</a></li>
+          <li><a href="#">DiKYC™ Onboarding</a></li>
+          <li><a href="#">OPTRE™ Exchange</a></li>
+          <li><a href="#">Broadcast &amp; Feed</a></li>
+          <li><a href="#">HFT Infrastructure</a></li>
+          <li><a href="#">Vector™ Algo</a></li>
+          <li><a href="#">Blitz™ Crypto Exchange</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#">For Brokers</a></li>
+          <li><a href="#">For Banks</a></li>
+          <li><a href="#">For Exchanges</a></li>
+          <li><a href="#">Institutional EMS for HFT</a></li>
+          <li><a href="#">Algo Trading Platform</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About Tradelab</a></li>
+          <li><a href="#">Leadership</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">info@tradelab.in</a></li>
+          <li><a href="#">sales@tradelab.in</a></li>
+          <li><a href="#">+91 95000 85937</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <p>© 2026 Tradelab Technologies Pvt. Ltd. · Made with ♥ in India.</p>
+      <div class="ft-certs">
+        <span class="fc">ISO 9001:2015</span>
+        <span class="fc">ISO 27001:2022</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════════════
+   SP — platform page switcher (mirrors existing site)
+   ══════════════════════════════════════ */
+function SP(id, btn) {
+  // Hide all pages
+  document.querySelectorAll('.pp').forEach(p => p.classList.remove('act'));
+  // Show target
+  const target = document.getElementById('pp-' + id);
+  if (target) target.classList.add('act');
+  // Update subnav active state
+  if (btn) {
+    document.querySelectorAll('.snav').forEach(s => s.classList.remove('act'));
+    btn.classList.add('act');
+  }
+  // Scroll to top of content
+  window.scrollTo({ top: 128, behavior: 'smooth' });
+}
+
+/* Auto-show crypto page on load */
+SP('crypto', document.querySelector('.snav.act'));
+</script>
+</body>
+</html>
